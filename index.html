@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>준호쌤 앱 모음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --sub: #5b6475; --line: #e3e6ec;
+    --accent: #2f6fed;
+    --lesson: #2f6fed; --coding: #0f9d8a; --event: #e0752d; --play: #b44fd1;
+    --work: #5a6b86; --training: #c2414b; --personal: #6f6f6f; --video: #d93025;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; gap: 16px; padding: 16px 0 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.5px; }
+  h1 small { font-weight: 500; color: var(--sub); font-size: 14px; margin-left: 8px; }
+  .search { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; position: relative; }
+  .search input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: var(--bg); }
+  .search input:focus { outline: 2px solid var(--accent); background: #fff; }
+  .search::before { content: "🔍"; position: absolute; left: 11px; top: 9px; font-size: 14px; }
+  .admin-toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); cursor: pointer; user-select: none; }
+  .tabs { display: flex; gap: 6px; padding-bottom: 12px; overflow-x: auto; }
+  .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; color: var(--ink); }
+  .tab .n { color: var(--sub); font-size: 12px; margin-left: 4px; }
+  .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tab.on .n { color: #c9cfda; }
+  .filters { display: flex; gap: 8px; align-items: center; padding: 14px 0 4px; flex-wrap: wrap; font-size: 14px; color: var(--sub); }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: #eef3fe; font-weight: 600; }
+  main { padding: 8px 0 60px; }
+  .section-title { font-size: 17px; margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
+  .section-title .bar { width: 4px; height: 18px; border-radius: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid var(--c); transition: box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow: 0 6px 20px rgba(20,30,50,.08); transform: translateY(-2px); }
+  .card h3 { margin: 0; font-size: 16.5px; letter-spacing: -0.3px; line-height: 1.35; }
+  .card p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.5; flex: 1; }
+  .meta { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f0f2f6; color: var(--sub); }
+  .tag.st-개발중 { background: #fff4d6; color: #8a6100; }
+  .tag.st-보관 { background: #eceff3; color: #6b7280; }
+  .tag.st-정리대상 { background: #fde8e8; color: #b42318; }
+  .tag.st-확인필요 { background: #fff0e0; color: #b45309; }
+  .tag.vis { background: #eef3fe; color: var(--accent); }
+  .open { display: block; text-align: center; text-decoration: none; background: var(--c); color: #fff; border-radius: 9px; padding: 9px; font-weight: 600; font-size: 15px; }
+  .open:hover { filter: brightness(1.08); }
+  .note { font-size: 12.5px; color: #b45309; background: #fff7ed; border-radius: 6px; padding: 6px 8px; }
+  .empty { text-align: center; color: var(--sub); padding: 60px 0; }
+  /* 관리 표 */
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f3f5f8; font-weight: 600; position: sticky; top: 0; cursor: pointer; white-space: nowrap; }
+  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  td .folder { font-size: 12px; color: var(--sub); cursor: pointer; }
+  td .folder:hover { color: var(--accent); text-decoration: underline; }
+  .table-wrap { overflow-x: auto; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--sub); }
+  .stat b { display: block; font-size: 20px; color: var(--ink); }
+  /* 영상 */
+  .video-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; border-top: 4px solid var(--video); }
+  .video-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+  .video-card .body { padding: 12px 14px; }
+  .video-card h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .video-card p { margin: 0; color: var(--sub); font-size: 13.5px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .modal { position: fixed; inset: 0; background: rgba(20,25,35,.45); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .modal[hidden] { display: none; }
+  .modal .box { background: #fff; border-radius: 14px; padding: 22px; width: min(340px, 90vw); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; }
+  .modal p { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
+  .modal input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 15px; }
+  .modal .err { min-height: 20px; color: #b42318; font-size: 13px; margin-top: 6px; }
+  .modal .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .modal button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .modal button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (max-width: 600px) { .search { max-width: none; order: 3; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>📦 준호쌤 앱 모음 <small id="count"></small></h1>
+      <div class="search"><input id="q" type="search" placeholder="앱 이름, 설명, 교과로 찾기"></div>
+      <label class="admin-toggle"><input type="checkbox" id="admin"> 관리 모드</label>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="filters" id="filters"></div>
+  <div id="view"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="lock" hidden>
+  <form class="box" id="lockForm">
+    <h2>🔒 관리 모드</h2>
+    <p>관리자 비밀번호를 입력하세요.</p>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <div class="err" id="pwErr"></div>
+    <div class="btns"><button type="button" id="pwCancel">취소</button><button type="submit" class="primary" id="pwOk">열기</button></div>
+  </form>
+</div>
+
+<!-- 내 컴퓨터에서는 apps.js(전체), 인터넷에서는 apps.public.js + apps.locked.js(암호화)를 읽는다 -->
+<script src="apps.js" onerror="this.remove()"></script>
+<script src="apps.public.js" onerror="this.remove()"></script>
+<script src="apps.locked.js" onerror="this.remove()"></script>
+<script>
+const LOCAL = !!window.APP_DATA;
+let D = window.APP_DATA || window.APP_PUBLIC;
+let unlocked = LOCAL;
+let CAT = Object.fromEntries(D.categories.map(c => [c.id, c]));
+const HIDDEN_STATUS = ["정리대상"];
+const state = { tab: "all", grade: "all", q: "", admin: false, sort: "updated", dir: -1 };
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const $ = id => document.getElementById(id);
+
+function visibleApps() {
+  return D.apps.filter(a => state.admin || (a.visibility !== "나만" && !HIDDEN_STATUS.includes(a.status)));
+}
+function matches(a) {
+  if (state.tab !== "all" && state.tab !== "video" && a.category !== state.tab) return false;
+  if (state.grade !== "all" && a.grade !== state.grade) return false;
+  if (state.q) {
+    const hay = [a.title, a.desc, a.subject, a.grade && a.grade + "학년", CAT[a.category]?.name, a.note].join(" ").toLowerCase();
+    if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function renderTabs() {
+  const apps = visibleApps();
+  const cats = D.categories.filter(c => state.admin || c.id !== "personal");
+  const items = [{ id: "all", name: "전체", icon: "", n: apps.length },
+    ...cats.map(c => ({ ...c, n: apps.filter(a => a.category === c.id).length })).filter(c => c.n),
+    { id: "video", name: "영상", icon: "🎬", n: D.videos.length }];
+  $("tabs").innerHTML = items.map(t =>
+    `<button class="tab ${state.tab === t.id ? "on" : ""}" data-tab="${t.id}">${t.icon} ${esc(t.name)}<span class="n">${t.n}</span></button>`).join("");
+  $("count").textContent = `앱 ${apps.length}개 · 영상 ${D.videos.length}개`;
+}
+
+function renderFilters() {
+  if (state.tab === "video") { $("filters").innerHTML = ""; return; }
+  const grades = [...new Set(visibleApps().map(a => a.grade).filter(Boolean))]
+    .sort((x, y) => (isNaN(x) ? 99 : x) - (isNaN(y) ? 99 : y));
+  const label = g => g === "all" ? "모든 학년" : isNaN(g) ? g : g + "학년";
+  $("filters").innerHTML = "대상 " + ["all", ...grades].map(g =>
+    `<button class="chip ${state.grade === g ? "on" : ""}" data-grade="${g}">${label(g)}</button>`).join("");
+}
+
+function card(a) {
+  const c = CAT[a.category];
+  const tags = [
+    a.grade && `<span class="tag">${isNaN(a.grade) ? esc(a.grade) : a.grade + "학년"}</span>`,
+    a.subject && `<span class="tag">${esc(a.subject)}</span>`,
+    a.status !== "운영" && `<span class="tag st-${esc(a.status)}">${esc(a.status)}</span>`,
+    state.admin && `<span class="tag vis">${esc(a.visibility)}</span>`,
+  ].filter(Boolean).join("");
+  return `<article class="card" style="--c: var(--${a.category})">
+    <div class="meta">${tags}</div>
+    <h3>${esc(a.title)}</h3>
+    <p>${esc(a.desc)}</p>
+    ${state.admin && a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
+    <a class="open" href="${esc(a.url)}" target="_blank" rel="noopener">열기 ↗</a>
+  </article>`;
+}
+
+function renderGallery(list) {
+  if (!list.length) return `<div class="empty">조건에 맞는 앱이 없어요.</div>`;
+  if (state.tab !== "all") return `<div class="grid">${list.map(card).join("")}</div>`;
+  return D.categories.map(c => {
+    const items = list.filter(a => a.category === c.id);
+    if (!items.length) return "";
+    return `<h2 class="section-title"><span class="bar" style="background: var(--${c.id})"></span>${c.icon} ${esc(c.name)} <span class="n" style="color:var(--sub);font-weight:500;font-size:14px">${items.length}</span></h2>
+      <div class="grid">${items.map(card).join("")}</div>`;
+  }).join("");
+}
+
+function renderTable(list) {
+  const cols = [["title", "앱"], ["category", "분류"], ["status", "상태"], ["visibility", "공개"], ["host", "호스팅"], ["updated", "수정일"], ["folder", "원본 폴더"]];
+  list = [...list].sort((x, y) => String(x[state.sort] ?? "").localeCompare(String(y[state.sort] ?? ""), "ko") * state.dir);
+  const count = (k, v) => D.apps.filter(a => a[k] === v).length;
+  const stats = `<div class="stats">
+    <div class="stat"><b>${D.apps.length}</b>전체 앱</div>
+    <div class="stat"><b>${count("status", "운영")}</b>운영 중</div>
+    <div class="stat"><b>${count("status", "확인필요")}</b>확인 필요</div>
+    <div class="stat"><b>${count("status", "정리대상")}</b>정리 대상</div>
+    <div class="stat"><b>${count("host", "github")} / ${count("host", "netlify")}</b>GitHub / Netlify</div>
+    <div class="stat"><b>${D.apps.filter(a => !a.folder).length}</b>원본 폴더 모름</div>
+  </div>`;
+  const cleanup = D.cleanup?.length ? `<p class="note" style="margin:8px 0">정리할 것: ${D.cleanup.map(c => `${esc(c.where)} <b>${esc(c.site)}</b> (${esc(c.reason)})`).join(", ")}</p>` : "";
+  return stats + cleanup + `<div class="table-wrap"><table>
+    <thead><tr>${cols.map(([k, n]) => `<th data-sort="${k}">${n}${state.sort === k ? (state.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
+    <tbody>${list.map(a => `<tr>
+      <td><b>${esc(a.title)}</b><br><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url.replace(/^https:\/\//, ""))}</a>${a.note ? `<div class="note" style="margin-top:4px">${esc(a.note)}</div>` : ""}</td>
+      <td>${CAT[a.category].icon} ${esc(CAT[a.category].name)}</td>
+      <td><span class="tag st-${esc(a.status)}">${esc(a.status)}</span></td>
+      <td>${esc(a.visibility)}</td>
+      <td>${esc(a.host)}${a.repo ? `<br><a href="https://github.com/junho1-commits/${esc(a.repo)}" target="_blank" rel="noopener">저장소</a>` : ""}</td>
+      <td>${esc(a.updated)}</td>
+      <td>${a.folder ? `<span class="folder" data-copy="${esc(D._info.folderBase + a.folder)}" title="눌러서 경로 복사">${esc(a.folder)}</span>` : "-"}</td>
+    </tr>`).join("")}</tbody></table></div>`;
+}
+
+function ytId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function renderVideos() {
+  const list = D.videos.filter(v => !state.q || [v.title, v.desc].join(" ").toLowerCase().includes(state.q.toLowerCase()));
+  if (!D.videos.length) return `<div class="empty">아직 등록된 영상이 없어요.<br>유튜브에 '일부 공개'로 올린 뒤 링크를 apps.js의 videos에 넣으면 여기에 보여요.</div>`;
+  return `<div class="grid">${list.map(v => {
+    const id = ytId(v.url);
+    return `<article class="video-card">
+      ${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allowfullscreen title="${esc(v.title)}"></iframe>` : ""}
+      <div class="body"><h3>${esc(v.title)}</h3><p>${esc(v.desc || "")}</p>
+      <p style="margin-top:6px"><a href="${esc(v.url)}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></p></div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function render() {
+  renderTabs(); renderFilters();
+  if (state.tab === "video") { $("view").innerHTML = renderVideos(); return; }
+  const list = visibleApps().filter(matches).sort((x, y) => String(y.updated).localeCompare(String(x.updated)));
+  $("view").innerHTML = state.admin ? renderTable(list) : renderGallery(list);
+}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-grade],[data-sort],[data-copy]");
+  if (!t) return;
+  if (t.dataset.tab) { state.tab = t.dataset.tab; state.grade = "all"; }
+  else if (t.dataset.grade) state.grade = t.dataset.grade;
+  else if (t.dataset.sort) { state.dir = state.sort === t.dataset.sort ? -state.dir : 1; state.sort = t.dataset.sort; }
+  else if (t.dataset.copy) { navigator.clipboard.writeText(t.dataset.copy.replace(/\//g, "\\")); toast("폴더 경로를 복사했어요"); return; }
+  render();
+});
+$("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+function setAdmin(on) {
+  state.admin = on; $("admin").checked = on;
+  if (!on && state.tab === "personal") state.tab = "all";
+  render();
+}
+$("admin").addEventListener("change", e => {
+  if (e.target.checked && !unlocked) {
+    e.target.checked = false;
+    if (!window.APP_LOCKED) { toast("관리 데이터가 없어요"); return; }
+    $("pwErr").textContent = ""; $("pw").value = ""; $("lock").hidden = false; $("pw").focus();
+    return;
+  }
+  setAdmin(e.target.checked);
+});
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(password) {
+  const L = window.APP_LOCKED;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(L.salt), iterations: L.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(L.iv) }, key, b64(L.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+$("lockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("pwOk").disabled = true; $("pwErr").textContent = "확인하는 중…";
+  try {
+    D = await unlock($("pw").value);
+    CAT = Object.fromEntries(D.categories.map(c => [c.id, c]));
+    unlocked = true; $("lock").hidden = true; setAdmin(true);
+  } catch {
+    $("pwErr").textContent = "비밀번호가 맞지 않아요.";
+  } finally { $("pwOk").disabled = false; $("pw").value = ""; }
+});
+$("pwCancel").addEventListener("click", () => { $("lock").hidden = true; });
+$("lock").addEventListener("keydown", e => { if (e.key === "Escape") $("lock").hidden = true; });
+render();
+</script>
+</body>
+</html>
