@@ -58,7 +58,7 @@ window.APP_PUBLIC = {
    "url": "https://junho1-commits.github.io/decimal-division-pokemon/",
    "host": "github",
    "repo": "decimal-division-pokemon",
-   "updated": "2026-11-24"
+   "updated": "2026-12-05"
   },
   {
    "id": "social-studies-6-2-2",
@@ -255,6 +255,34 @@ window.APP_PUBLIC = {
    "host": "github",
    "repo": "classroom-kiosk",
    "updated": "2026-10-05"
+  },
+  {
+   "id": "body-quest",
+   "title": "몸속 탐험대",
+   "desc": "과학 5학년 1학기 '우리 몸의 구조와 기능'을 게임으로 탐험하며 배우는 학습 앱",
+   "category": "lesson",
+   "grade": "5",
+   "subject": "과학",
+   "status": "운영",
+   "visibility": "학생",
+   "url": "https://junho1-commits.github.io/body-quest/",
+   "host": "github",
+   "repo": "body-quest",
+   "updated": "2026-12-06"
+  },
+  {
+   "id": "pirates-ensemble",
+   "title": "캐리비안의 해적 합주 악보",
+   "desc": "6학년 음악 시간에 반 전체가 함께 보는 합주 악보",
+   "category": "lesson",
+   "grade": "6",
+   "subject": "음악",
+   "status": "운영",
+   "visibility": "학생",
+   "url": "https://junho1-commits.github.io/pirates-ensemble/",
+   "host": "github",
+   "repo": "pirates-ensemble",
+   "updated": "2026-11-29"
   },
   {
    "id": "coding-drone",
@@ -579,6 +607,34 @@ window.APP_PUBLIC = {
    "updated": "2026-11-13"
   },
   {
+   "id": "modeok-notice",
+   "title": "모덕 공지 (PC 프로그램)",
+   "desc": "학교 공지를 PC에서 받아 보는 윈도우 프로그램. 최신판 1.3.1, 설치 파일 제공",
+   "category": "work",
+   "grade": null,
+   "subject": null,
+   "status": "운영",
+   "visibility": "교사",
+   "url": "https://github.com/junho1-commits/modeok-notice/releases/latest",
+   "host": "github",
+   "repo": "modeok-notice",
+   "updated": "2026-07-21"
+  },
+  {
+   "id": "educareboard",
+   "title": "에듀케어보드",
+   "desc": "학교용 윈도우 프로그램 EducareBoard 배포판 (최신 1.2)",
+   "category": "work",
+   "grade": null,
+   "subject": null,
+   "status": "확인필요",
+   "visibility": "교사",
+   "url": "https://github.com/junho1-commits/educareboard-releases/releases/latest",
+   "host": "github",
+   "repo": "educareboard-releases",
+   "updated": "2026-07-20"
+  },
+  {
    "id": "antigravity-teacher-workshop",
    "title": "안티그래비티 교사 연수",
    "desc": "안티그래비티로 앱을 만드는 방법을 안내하는 교사 연수 자료",
@@ -619,6 +675,20 @@ window.APP_PUBLIC = {
    "host": "netlify",
    "repo": null,
    "updated": "2026-11-23"
+  },
+  {
+   "id": "geumyang-maker-workshop",
+   "title": "금양초 AI·커팅기 메이커 연수",
+   "desc": "안티그래비티 AI와 실루엣 커팅기로 스텐실·픽토그램을 만드는 초등 메이커 연수 자료 (2026 금양초)",
+   "category": "training",
+   "grade": null,
+   "subject": null,
+   "status": "운영",
+   "visibility": "교사",
+   "url": "https://junho1-commits.github.io/geumyang-maker-workshop/",
+   "host": "github",
+   "repo": "geumyang-maker-workshop",
+   "updated": "2026-11-25"
   }
  ],
  "videos": []
