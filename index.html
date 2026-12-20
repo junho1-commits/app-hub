@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>준호쌤 앱 모음</title>
-<meta name="description" content="모덕초 준호쌤이 수업과 학교 생활에 쓰려고 만든 앱을 모아 둔 곳">
+<meta name="description" content="준호쌤이 수업과 학교 생활에 쓰려고 만든 앱과 수업 아이디어를 모아 둔 곳">
 <meta name="theme-color" content="#2F4A3F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <style>
-  /* Hallmark · v2.0.0 · direction: custom (classroom chalkboard; chalk-stick category tabs on the board tray) · genre: playful · job: open an app · signature: the chalk tray tabs · nav: board top line, school name and one admin button · footer: none (a directory page) · hero: board band, headline + one sentence + search */
+  /* Hallmark · v2.0.0 · direction: custom (classroom chalkboard; chalk-stick category tabs on the board tray) · genre: playful · job: open an app · signature: the chalk tray tabs; no school characters (personal site) · nav: board top line, school name and one admin button · footer: none (a directory page) · hero: board band, headline + one sentence + search */
   /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a directory has little to argue; leaned on the school's own characters and the classroom board instead of a stock app grid */
   :root {
     /* 칠판 */
@@ -31,7 +31,7 @@
     --off-bg: #E3E8E5; --off-ink: #56625C;
     /* 분필 색 (분류) */
     --all: #F1F4EC; --lesson: #F3DC6B; --coding: #94CDEE; --event: #F2A6BD; --play: #F5B276;
-    --work: #C5B5EE; --training: #9FDCBC; --personal: #D3D8D5; --video: #F0938A;
+    --work: #C5B5EE; --training: #9FDCBC; --idea: #C8E37E; --personal: #D3D8D5; --video: #F0938A;
     --font: "SUIT Variable", SUIT, "Malgun Gothic", sans-serif;
     --hand: "Gaegu", "SUIT Variable", cursive;
     --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
@@ -55,7 +55,7 @@
     color: var(--chalk); border-bottom: 12px solid var(--board-deep);
   }
   .board ::selection { background: var(--chalk); color: var(--board); }
-  .board .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-top: 20px; }
+  .board .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: end; padding-top: 20px; }
   .board-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .school { font-size: 15px; color: var(--chalk-dim); margin: 0; }
   .admin-btn {
@@ -81,9 +81,6 @@
   .find input::placeholder { color: var(--chalk-hint); }
   .find input:focus { outline: none; border-bottom-color: var(--chalk); }
   .find input:focus-visible { box-shadow: 0 3px 0 0 var(--lesson); }
-  .kids { display: flex; align-items: flex-end; gap: 4px; margin-bottom: -12px; }
-  .kids img { display: block; height: 220px; width: auto; }
-  .kids img + img { height: 208px; }
 
   /* 분필 받침대 = 분류 탭 */
   .tray { position: sticky; top: 0; z-index: 20; background: linear-gradient(var(--tray-top), var(--tray) 30%); box-shadow: 0 2px 0 var(--tray-drop); }
@@ -105,6 +102,23 @@
 
   /* ── 종이 ───────────────────────────── */
   main { padding: 12px 0 72px; }
+  /* 과목·주제 세부 탭 */
+  .subtabs { display: flex; align-items: flex-end; gap: 4px; margin: 8px 0 0; border-bottom: 1.5px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtabs[hidden] { display: none; }
+  .subtabs .lbl { flex: none; font-size: 15px; color: var(--sub); padding: 0 8px 12px 0; }
+  .sub {
+    flex: none; font: inherit; font-size: 16px; color: var(--sub); background: none; border: 0; cursor: pointer;
+    padding: 8px 12px 12px; min-height: 44px; position: relative; transition: color .15s;
+  }
+  .sub .n { font-size: 13px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .sub::after {
+    content: ""; position: absolute; left: 8px; right: 8px; bottom: -1.5px; height: 4px; border-radius: 4px 4px 0 0;
+    background: var(--c); transform: scaleY(0); transform-origin: bottom; transition: transform .18s var(--ease-out);
+  }
+  .sub:hover { color: var(--ink); }
+  .sub[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+  .sub[aria-pressed="true"]::after { transform: scaleY(1); }
   .filters { display: flex; gap: 8px; align-items: center; padding: 20px 0 4px; flex-wrap: wrap; font-size: 15px; color: var(--sub); }
   .filters .lbl { margin-right: 4px; }
   .chip {
@@ -198,12 +212,11 @@
   @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
   @media (max-width: 720px) {
-    .board .wrap { grid-template-columns: minmax(0, 1fr); }
-    .kids { display: none; }
     .greet { padding-bottom: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .greet h1 { animation: none; }
+    .sub::after { transition: none; }
     dialog[open] { animation: fade .15s ease; }
     .stick, .stick:hover, .stick:active, .stick[aria-pressed="true"], .stick[aria-pressed="true"]:active, .app:active { transform: none; }
     .stick[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--stick-edge), 0 0 0 3px var(--tray), 0 0 0 6px var(--chalk); }
@@ -216,20 +229,16 @@
 <header class="board">
   <div class="wrap">
     <div class="board-top">
-      <p class="school">모덕초 준호쌤 앱 모음</p>
+      <p class="school">준호쌤 앱 모음</p>
       <button type="button" class="admin-btn" id="admin" aria-pressed="false">관리</button>
     </div>
     <div class="greet">
       <h1>오늘은 어떤 앱을 열까요?</h1>
-      <p>수업과 학교 생활에 쓰려고 만든 앱이에요. 이름이나 과목으로 찾아보세요.</p>
+      <p>수업과 학교 생활에 쓰려고 만든 앱과 수업 아이디어예요. 이름이나 과목으로 찾아보세요.</p>
       <form class="find" role="search" onsubmit="return false">
         <label for="q">앱 찾기</label>
         <input id="q" name="q" type="search" placeholder="예: 분수, 6학년, 독도…" autocomplete="off" spellcheck="false">
       </form>
-    </div>
-    <div class="kids" aria-hidden="true">
-      <img src="assets/nari.webp" alt="" width="242" height="440" decoding="async">
-      <img src="assets/sani.webp" alt="" width="198" height="440" decoding="async">
     </div>
   </div>
 </header>
@@ -237,6 +246,7 @@
   <div class="wrap" id="tabs"></div>
 </nav>
 <main class="wrap">
+  <nav class="subtabs" id="subtabs" aria-label="과목" hidden></nav>
   <div class="filters" id="filters"></div>
   <p class="result-line" id="resultLine" aria-live="polite"></p>
   <div id="view" tabindex="-1"><noscript><p>이 페이지는 자바스크립트를 켜야 앱 목록이 보여요.</p></noscript></div>
@@ -264,7 +274,9 @@ let D = window.APP_DATA || window.APP_PUBLIC;
 let unlocked = LOCAL;
 let CAT = Object.fromEntries(D.categories.map(c => [c.id, c]));
 const HIDDEN_STATUS = ["정리대상"];
-const state = { tab: "all", grade: "all", q: "", admin: false, sort: "updated", dir: -1 };
+const state = { tab: "all", subject: "all", grade: "all", q: "", admin: false, sort: "updated", dir: -1 };
+// 세부 탭 순서: 교과 순서를 먼저, 나머지는 앱이 많은 순
+const SUBJECT_ORDER = ["국어", "수학", "사회", "과학", "영어", "음악", "미술", "체육", "실과", "도덕", "안전", "창체", "아침활동"];
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const $ = id => document.getElementById(id);
@@ -275,6 +287,7 @@ function visibleApps() {
 }
 function matches(a) {
   if (state.tab !== "all" && state.tab !== "video" && a.category !== state.tab) return false;
+  if (state.subject !== "all" && (a.subject !== state.subject || (state.tab === "all" && a.category !== "lesson"))) return false;
   if (state.grade !== "all" && a.grade !== state.grade) return false;
   if (state.q) {
     const hay = [a.title, a.desc, a.subject, a.grade && gradeLabel(a.grade), CAT[a.category]?.name, a.note].join(" ").toLowerCase();
@@ -298,11 +311,34 @@ function renderTabs() {
     `<button type="button" class="stick" style="--c: var(--${t.id})" data-tab="${t.id}" aria-pressed="${state.tab === t.id}">${esc(t.name)}<span class="n">${t.n}</span></button>`).join("");
 }
 
+function renderSubtabs() {
+  const box = $("subtabs");
+  // 전체 탭에서는 교과 수업의 과목만, 다른 탭에서는 그 분류의 과목·주제를 보여 준다
+  const base = state.tab === "video" ? [] : visibleApps().filter(a => a.subject && (state.tab === "all" ? a.category === "lesson" : a.category === state.tab));
+  const counts = {};
+  base.filter(a => state.grade === "all" || a.grade === state.grade).forEach(a => counts[a.subject] = (counts[a.subject] || 0) + 1);
+  const rank = s => { const i = SUBJECT_ORDER.indexOf(s); return i < 0 ? 99 : i; };
+  const subjects = [...new Set(base.map(a => a.subject))]
+    .sort((x, y) => rank(x) - rank(y) || (counts[y] || 0) - (counts[x] || 0) || x.localeCompare(y, "ko"));
+  if (subjects.length < 2) { box.hidden = true; box.innerHTML = ""; state.subject = "all"; return; }
+  if (state.subject !== "all" && !subjects.includes(state.subject)) state.subject = "all";
+  const word = ["all", "lesson", "idea"].includes(state.tab) ? "과목" : "주제";
+  const total = Object.values(counts).reduce((s, n) => s + n, 0);
+  box.hidden = false; box.setAttribute("aria-label", word);
+  box.style.setProperty("--c", `var(--${state.tab === "all" ? "lesson" : state.tab})`);
+  box.innerHTML = `<span class="lbl">${word}</span>` + [["all", `모든 ${word}`, total], ...subjects.map(s => [s, s, counts[s] || 0])].map(([id, name, n]) =>
+    `<button type="button" class="sub" data-subject="${esc(id)}" aria-pressed="${state.subject === id}">${esc(name)}<span class="n">${n}</span></button>`).join("");
+}
+
 function renderFilters() {
   if (state.tab === "video") { $("filters").innerHTML = ""; return; }
-  const grades = [...new Set(visibleApps().map(a => a.grade).filter(Boolean))]
+  // 지금 고른 분류·과목에 있는 학년만 보여 준다
+  const pool = visibleApps().filter(a => (state.tab === "all" || a.category === state.tab)
+    && (state.subject === "all" || (a.subject === state.subject && (state.tab !== "all" || a.category === "lesson"))));
+  const grades = [...new Set(pool.map(a => a.grade).filter(Boolean))]
     .sort((x, y) => (isNaN(x) ? 99 : x) - (isNaN(y) ? 99 : y));
-  if (!grades.length) { $("filters").innerHTML = ""; return; }
+  if (state.grade !== "all" && !grades.includes(state.grade)) state.grade = "all";
+  if (grades.length < 2) { $("filters").innerHTML = ""; return; }
   $("filters").innerHTML = `<span class="lbl" id="gradeLbl">학년</span>` + ["all", ...grades].map(g =>
     `<button type="button" class="chip" data-grade="${esc(g)}" aria-pressed="${state.grade === g}" aria-describedby="gradeLbl">${g === "all" ? "모든 학년" : esc(gradeLabel(g))}</button>`).join("");
 }
@@ -387,17 +423,22 @@ function renderVideos() {
 function syncUrl() {
   const u = new URLSearchParams();
   if (state.tab !== "all") u.set("tab", state.tab);
+  if (state.subject !== "all") u.set("subject", state.subject);
   if (state.grade !== "all") u.set("grade", state.grade);
   if (state.q) u.set("q", state.q);
   const s = u.toString();
   history.replaceState(null, "", s ? "?" + s : location.pathname);
 }
 function render() {
-  syncUrl(); renderTabs(); renderFilters();
+  renderTabs(); renderSubtabs();
+  const g = state.grade; renderFilters();
+  if (g !== state.grade) renderSubtabs(); // 맞지 않는 학년이 풀리면 과목 개수를 다시 센다
+  syncUrl();
   if (state.tab === "video") { $("resultLine").textContent = ""; $("view").innerHTML = renderVideos(); return; }
   const list = visibleApps().filter(matches).sort((x, y) => String(y.updated).localeCompare(String(x.updated)));
-  const filtered = state.q || state.grade !== "all" || state.tab !== "all";
-  $("resultLine").textContent = filtered ? `앱 ${list.length}개를 찾았어요.` : `앱 ${list.length}개가 있어요. 최근에 고친 앱이 앞에 와요.`;
+  const filtered = state.q || state.subject !== "all" || state.grade !== "all" || state.tab !== "all";
+  const noun = state.tab === "idea" ? "아이디어" : "앱";
+  $("resultLine").textContent = filtered ? `${noun} ${list.length}개를 찾았어요.` : `앱과 아이디어 ${list.length}개가 있어요. 최근에 고친 앱이 앞에 와요.`;
   $("view").innerHTML = state.admin ? renderTable(list) : renderGallery(list);
 }
 
@@ -405,13 +446,14 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800); }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-grade],[data-sort],[data-copy],[data-reset]");
+  const t = e.target.closest("[data-tab],[data-subject],[data-grade],[data-sort],[data-copy],[data-reset]");
   if (!t) return;
-  if (t.dataset.tab) { state.tab = t.dataset.tab; state.grade = "all"; }
+  if (t.dataset.tab) { state.tab = t.dataset.tab; state.subject = "all"; state.grade = "all"; }
+  else if (t.dataset.subject) state.subject = t.dataset.subject;
   else if (t.dataset.grade) state.grade = t.dataset.grade;
   else if (t.dataset.sort) { state.dir = state.sort === t.dataset.sort ? -state.dir : 1; state.sort = t.dataset.sort; }
   else if (t.dataset.copy) { navigator.clipboard.writeText(t.dataset.copy.replace(/\//g, "\\")).then(() => toast("폴더 경로를 복사했어요"), () => toast("복사하지 못했어요. 다시 눌러 보세요")); return; }
-  else if ("reset" in t.dataset) { state.tab = "all"; state.grade = "all"; state.q = ""; $("q").value = ""; }
+  else if ("reset" in t.dataset) { state.tab = "all"; state.subject = "all"; state.grade = "all"; state.q = ""; $("q").value = ""; }
   render();
 });
 let qTimer;
@@ -453,6 +495,7 @@ $("pwCancel").addEventListener("click", () => $("lock").close());
 { // 주소에 담긴 분류·학년·검색어로 시작 (예: ?tab=lesson&grade=6)
   const u = new URLSearchParams(location.search);
   if (u.get("tab") && (CAT[u.get("tab")] || u.get("tab") === "video") && u.get("tab") !== "personal") state.tab = u.get("tab");
+  if (u.get("subject")) state.subject = u.get("subject");
   if (u.get("grade")) state.grade = u.get("grade");
   if (u.get("q")) { state.q = u.get("q"); $("q").value = state.q; }
 }
