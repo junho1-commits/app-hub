@@ -4,111 +4,255 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>준호쌤 앱 모음</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<meta name="description" content="모덕초 준호쌤이 수업과 학교 생활에 쓰려고 만든 앱을 모아 둔 곳">
+<meta name="theme-color" content="#2F4A3F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <style>
+  /* Hallmark · v2.0.0 · direction: custom (classroom chalkboard; chalk-stick category tabs on the board tray) · genre: playful · job: open an app · signature: the chalk tray tabs · nav: board top line, school name and one admin button · footer: none (a directory page) · hero: board band, headline + one sentence + search */
+  /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a directory has little to argue; leaned on the school's own characters and the classroom board instead of a stock app grid */
   :root {
-    --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --sub: #5b6475; --line: #e3e6ec;
-    --accent: #2f6fed;
-    --lesson: #2f6fed; --coding: #0f9d8a; --event: #e0752d; --play: #b44fd1;
-    --work: #5a6b86; --training: #c2414b; --personal: #6f6f6f; --video: #d93025;
+    /* 칠판 */
+    --board: #2F4A3F; --board-deep: #263D34; --chalk: #F1F4EC; --chalk-dim: #B9C7BE;
+    --chalk-glow: rgba(241,244,236,.06); --chalk-line: rgba(241,244,236,.35); --chalk-line-hi: rgba(241,244,236,.7);
+    --chalk-under: rgba(241,244,236,.55); --chalk-hint: rgba(241,244,236,.5);
+    --tray: #7A5236; --tray-top: #9A6C49;
+    --stick-ink: #24302B; --stick-edge: rgba(0,0,0,.12); --stick-drop: rgba(0,0,0,.25); --stick-lift: rgba(0,0,0,.22); --tray-drop: rgba(0,0,0,.18);
+    /* 종이 */
+    --paper: #F4F7F5; --card: #FCFDFC; --card-press: #F7FAF8; --ink: #1E2925; --on-ink: #F4F8F5; --sub: #52605A;
+    --line: #D3DCD7; --line-hi: #8E9D95; --tint: #EAF0EC; --tint-ink: #3F4C46;
+    --link: #234F86; --focus: #2F6FBF;
+    --warn-bg: #FFF2CC; --warn-ink: #6B4C00; --keep-bg: #E9EEF0; --keep-ink: #4A565C;
+    --bad-bg: #FDE5E5; --bad-ink: #9A1A11; --check-bg: #FFEBD6; --check-ink: #873B06;
+    --vis-bg: #E2EBF7; --vis-ink: #234F86; --note-bg: #FFF4E6; --note-ink: #763806;
+    --scrim: rgba(20,32,27,.5); --lift: rgba(0,0,0,.25);
+    --off-bg: #E3E8E5; --off-ink: #56625C;
+    /* 분필 색 (분류) */
+    --all: #F1F4EC; --lesson: #F3DC6B; --coding: #94CDEE; --event: #F2A6BD; --play: #F5B276;
+    --work: #C5B5EE; --training: #9FDCBC; --personal: #D3D8D5; --video: #F0938A;
+    --font: "SUIT Variable", SUIT, "Malgun Gothic", sans-serif;
+    --hand: "Gaegu", "SUIT Variable", cursive;
+    --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); }
-  header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-  .top { display: flex; align-items: center; gap: 16px; padding: 16px 0 12px; flex-wrap: wrap; }
-  h1 { font-size: 22px; margin: 0; letter-spacing: -0.5px; }
-  h1 small { font-weight: 500; color: var(--sub); font-size: 14px; margin-left: 8px; }
-  .search { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; position: relative; }
-  .search input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: var(--bg); }
-  .search input:focus { outline: 2px solid var(--accent); background: #fff; }
-  .search::before { content: "🔍"; position: absolute; left: 11px; top: 9px; font-size: 14px; }
-  .admin-toggle { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); cursor: pointer; user-select: none; }
-  .tabs { display: flex; gap: 6px; padding-bottom: 12px; overflow-x: auto; }
-  .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; color: var(--ink); }
-  .tab .n { color: var(--sub); font-size: 12px; margin-left: 4px; }
-  .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .tab.on .n { color: #c9cfda; }
-  .filters { display: flex; gap: 8px; align-items: center; padding: 14px 0 4px; flex-wrap: wrap; font-size: 14px; color: var(--sub); }
-  .chip { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
-  .chip.on { border-color: var(--accent); color: var(--accent); background: #eef3fe; font-weight: 600; }
-  main { padding: 8px 0 60px; }
-  .section-title { font-size: 17px; margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
-  .section-title .bar { width: 4px; height: 18px; border-radius: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid var(--c); transition: box-shadow .15s, transform .15s; }
-  .card:hover { box-shadow: 0 6px 20px rgba(20,30,50,.08); transform: translateY(-2px); }
-  .card h3 { margin: 0; font-size: 16.5px; letter-spacing: -0.3px; line-height: 1.35; }
-  .card p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.5; flex: 1; }
-  .meta { display: flex; gap: 5px; flex-wrap: wrap; }
-  .tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f0f2f6; color: var(--sub); }
-  .tag.st-개발중 { background: #fff4d6; color: #8a6100; }
-  .tag.st-보관 { background: #eceff3; color: #6b7280; }
-  .tag.st-정리대상 { background: #fde8e8; color: #b42318; }
-  .tag.st-확인필요 { background: #fff0e0; color: #b45309; }
-  .tag.vis { background: #eef3fe; color: var(--accent); }
-  .open { display: block; text-align: center; text-decoration: none; background: var(--c); color: #fff; border-radius: 9px; padding: 9px; font-weight: 600; font-size: 15px; }
-  .open:hover { filter: brightness(1.08); }
-  .note { font-size: 12.5px; color: #b45309; background: #fff7ed; border-radius: 6px; padding: 6px 8px; }
-  .empty { text-align: center; color: var(--sub); padding: 60px 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 80px; scrollbar-color: var(--line-hi) var(--paper); }
+  body { margin: 0; font-family: var(--font); background: var(--paper); color: var(--ink); line-height: 1.55; overflow-x: clip; word-break: keep-all; overflow-wrap: break-word; caret-color: var(--focus); }
+  ::selection { background: var(--lesson); color: var(--ink); }
+  a { color: inherit; }
+  a, button, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .skip { position: absolute; left: 12px; top: -48px; z-index: 30; background: var(--chalk); color: var(--board); padding: 8px 12px; border-radius: 8px; font-weight: 650; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  noscript p { margin: 24px 0; font-size: 16px; }
+
+  /* ── 칠판 ───────────────────────────── */
+  .board {
+    background: radial-gradient(120% 90% at 30% 20%, var(--chalk-glow), transparent 60%), var(--board);
+    color: var(--chalk); border-bottom: 12px solid var(--board-deep);
+  }
+  .board ::selection { background: var(--chalk); color: var(--board); }
+  .board .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-top: 20px; }
+  .board-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .school { font-size: 15px; color: var(--chalk-dim); margin: 0; }
+  .admin-btn {
+    font: inherit; font-size: 14px; color: var(--chalk-dim); background: transparent;
+    border: 1.5px dashed var(--chalk-line); border-radius: 8px; padding: 8px 12px; min-height: 40px; cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .admin-btn:hover { color: var(--chalk); border-color: var(--chalk-line-hi); }
+  .admin-btn[aria-pressed="true"] { color: var(--board); background: var(--chalk); border-style: solid; border-color: var(--chalk); }
+  .greet { padding: 8px 0 32px; min-width: 0; }
+  .greet h1 {
+    font-family: var(--hand); font-weight: 700; margin: 0;
+    font-size: clamp(40px, 7vw, 76px); line-height: 1.08; letter-spacing: -.5px;
+    text-wrap: balance; overflow-wrap: break-word; min-width: 0;
+  }
+  .greet p { margin: 12px 0 24px; font-size: 17px; color: var(--chalk-dim); max-width: 34em; text-wrap: pretty; }
+  .find label { display: block; font-family: var(--hand); font-size: 24px; margin-bottom: 4px; }
+  .find input {
+    width: min(460px, 100%); font: inherit; font-size: 18px; color: var(--chalk); caret-color: var(--lesson);
+    background: transparent; border: 0; border-bottom: 2px solid var(--chalk-under);
+    padding: 8px 4px; border-radius: 0;
+  }
+  .find input::placeholder { color: var(--chalk-hint); }
+  .find input:focus { outline: none; border-bottom-color: var(--chalk); }
+  .find input:focus-visible { box-shadow: 0 3px 0 0 var(--lesson); }
+  .kids { display: flex; align-items: flex-end; gap: 4px; margin-bottom: -12px; }
+  .kids img { display: block; height: 220px; width: auto; }
+  .kids img + img { height: 208px; }
+
+  /* 분필 받침대 = 분류 탭 */
+  .tray { position: sticky; top: 0; z-index: 20; background: linear-gradient(var(--tray-top), var(--tray) 30%); box-shadow: 0 2px 0 var(--tray-drop); }
+  .tray .wrap { display: flex; gap: 12px; align-items: flex-end; overflow-x: auto; padding-top: 16px; padding-bottom: 8px; scrollbar-width: none; }
+  .tray .wrap::-webkit-scrollbar { display: none; }
+  .stick {
+    --c: var(--all);
+    flex: none; font: inherit; font-size: 15px; font-weight: 650; color: var(--stick-ink);
+    min-height: 40px; padding: 8px 16px; border: 0; cursor: pointer; background: var(--c);
+    border-radius: 6px 14px 14px 6px;
+    box-shadow: inset 0 -3px 0 var(--stick-edge), 0 2px 0 var(--stick-drop);
+    transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+  }
+  .stick .n { font-weight: 500; opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .stick[aria-pressed="true"] { transform: translateY(-6px); box-shadow: inset 0 -3px 0 var(--stick-edge), 0 8px 0 -2px var(--stick-lift); }
+  @media (hover: hover) and (pointer: fine) { .stick:not([aria-pressed="true"]):hover { transform: translateY(-2px); } }
+  .stick:active { transform: translateY(-1px) scale(.97); transition-duration: .1s; }
+  .stick[aria-pressed="true"]:active { transform: translateY(-6px) scale(.97); }
+
+  /* ── 종이 ───────────────────────────── */
+  main { padding: 12px 0 72px; }
+  .filters { display: flex; gap: 8px; align-items: center; padding: 20px 0 4px; flex-wrap: wrap; font-size: 15px; color: var(--sub); }
+  .filters .lbl { margin-right: 4px; }
+  .chip {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--card); cursor: pointer;
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 16px; min-height: 36px;
+    transition: border-color .15s, background-color .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--line-hi); }
+  .chip:active { background: var(--card-press); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  .result-line { color: var(--sub); font-size: 15px; margin: 16px 0 0; min-height: 1.55em; }
+
+  .shelf { margin-top: 36px; content-visibility: auto; contain-intrinsic-size: auto 480px; }
+  .shelf-head { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+  .shelf-head::before { content: ""; width: 24px; height: 12px; border-radius: 3px 8px 8px 3px; background: var(--c); box-shadow: inset 0 -2px 0 var(--stick-edge); }
+  .shelf h2 { font-size: 21px; margin: 0; letter-spacing: -.3px; text-wrap: balance; }
+  .shelf-head .n { margin: 0; font-size: 15px; color: var(--sub); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(248px, 100%), 1fr)); gap: 12px; }
+
+  .app {
+    display: flex; flex-direction: column; gap: 4px; text-decoration: none;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 8px;
+    padding: 16px; position: relative; transition: border-color .15s, transform .16s var(--ease-out);
+  }
+  .app::before { content: ""; position: absolute; left: 16px; top: -1.5px; width: 40px; height: 5px; border-radius: 0 0 4px 4px; background: var(--c); }
+  .app:hover { border-color: var(--line-hi); }
+  .app:active { background: var(--card-press); transform: scale(.985); }
+  .app h3 { margin: 4px 0 0; font-size: 17px; line-height: 1.35; letter-spacing: -.3px; text-wrap: balance; }
+  .app p { margin: 0; color: var(--sub); font-size: 14.5px; line-height: 1.55; text-wrap: pretty; }
+  .meta { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .tag { font-size: 13px; padding: 0 8px; line-height: 1.7; border-radius: 4px; background: var(--tint); color: var(--tint-ink); }
+  .tag.st-개발중 { background: var(--warn-bg); color: var(--warn-ink); }
+  .tag.st-보관 { background: var(--keep-bg); color: var(--keep-ink); }
+  .tag.st-정리대상 { background: var(--bad-bg); color: var(--bad-ink); }
+  .tag.st-확인필요 { background: var(--check-bg); color: var(--check-ink); }
+  .tag.vis { background: var(--vis-bg); color: var(--vis-ink); }
+  .note { font-size: 13px; color: var(--note-ink); background: var(--note-bg); border-radius: 4px; padding: 4px 8px; }
+
+  .empty { text-align: center; color: var(--sub); padding: 56px 0; font-size: 16px; }
+  .empty .btn { margin-top: 12px; }
+  .btn { font: inherit; font-size: 15px; padding: 8px 16px; min-height: 44px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .btn:hover { border-color: var(--line-hi); }
+  .btn:active { background: var(--card-press); }
+  .btn.primary { background: var(--board); border-color: var(--board); color: var(--chalk); }
+  .btn.primary:hover { background: var(--board-deep); }
+  .btn:disabled, .btn.primary:disabled { background: var(--off-bg); border-color: var(--off-bg); color: var(--off-ink); cursor: not-allowed; }
+
   /* 관리 표 */
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: #f3f5f8; font-weight: 600; position: sticky; top: 0; cursor: pointer; white-space: nowrap; }
-  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
-  td .folder { font-size: 12px; color: var(--sub); cursor: pointer; }
-  td .folder:hover { color: var(--accent); text-decoration: underline; }
-  .table-wrap { overflow-x: auto; }
-  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
-  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--sub); }
-  .stat b { display: block; font-size: 20px; color: var(--ink); }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 8px; }
+  .stat { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 16px; font-size: 14px; color: var(--sub); }
+  .stat b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--tint); font-weight: 650; white-space: nowrap; }
+  th button { font: inherit; font-weight: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; color: inherit; }
+  td a { color: var(--link); word-break: break-all; }
+  td .folder { font: inherit; font-size: 13px; color: var(--sub); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  td .folder:hover { color: var(--link); text-decoration: underline; }
+
   /* 영상 */
-  .video-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; border-top: 4px solid var(--video); }
+  .video-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
   .video-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
-  .video-card .body { padding: 12px 14px; }
-  .video-card h3 { margin: 0 0 4px; font-size: 15.5px; }
-  .video-card p { margin: 0; color: var(--sub); font-size: 13.5px; }
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.show { opacity: 1; }
-  .modal { position: fixed; inset: 0; background: rgba(20,25,35,.45); display: flex; align-items: center; justify-content: center; z-index: 50; }
-  .modal[hidden] { display: none; }
-  .modal .box { background: #fff; border-radius: 14px; padding: 22px; width: min(340px, 90vw); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
-  .modal h2 { margin: 0 0 6px; font-size: 18px; }
-  .modal p { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
-  .modal input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 15px; }
-  .modal .err { min-height: 20px; color: #b42318; font-size: 13px; margin-top: 6px; }
-  .modal .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-  .modal button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
-  .modal button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  @media (max-width: 600px) { .search { max-width: none; order: 3; flex-basis: 100%; } }
+  .video-card .body { padding: 12px 16px; }
+  .video-card h3 { margin: 0 0 4px; font-size: 16px; }
+  .video-card p { margin: 0; color: var(--sub); font-size: 14px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; background: var(--board); color: var(--chalk);
+    padding: 12px 16px; border-radius: 8px; font-size: 15px; pointer-events: none;
+    opacity: 0; transform: translate(-50%, 8px); transition: opacity .15s var(--ease-out), transform .15s var(--ease-out);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); transition-duration: .22s; }
+
+  dialog { overscroll-behavior: contain; border: 0; border-radius: 12px; padding: 24px; width: min(360px, 92vw); color: var(--ink); background: var(--card); box-shadow: 0 24px 60px var(--lift); }
+  dialog::backdrop { background: var(--scrim); }
+  dialog h2 { margin: 0 0 4px; font-size: 19px; }
+  dialog p { margin: 0 0 12px; color: var(--sub); font-size: 15px; }
+  dialog label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  dialog input { width: 100%; padding: 8px 12px; min-height: 44px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; }
+  dialog .err { min-height: 1.55em; color: var(--bad-ink); font-size: 14px; margin-top: 4px; }
+  dialog .err[data-busy] { color: var(--sub); }
+  dialog .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  dialog[open] { animation: pop .2s var(--ease-out); }
+  dialog[open]::backdrop { animation: fade .2s var(--ease-out); }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* 처음 열 때 한 번: 분필로 쓰듯 제목이 나타남 */
+  .greet h1 { animation: write .8s var(--ease-in-out) .15s both; }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (max-width: 720px) {
+    .board .wrap { grid-template-columns: minmax(0, 1fr); }
+    .kids { display: none; }
+    .greet { padding-bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .greet h1 { animation: none; }
+    dialog[open] { animation: fade .15s ease; }
+    .stick, .stick:hover, .stick:active, .stick[aria-pressed="true"], .stick[aria-pressed="true"]:active, .app:active { transform: none; }
+    .stick[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--stick-edge), 0 0 0 3px var(--tray), 0 0 0 6px var(--chalk); }
+    .toast, .toast.show { transform: translate(-50%, 0); }
+  }
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#view">앱 목록으로 바로 가기</a>
+<header class="board">
   <div class="wrap">
-    <div class="top">
-      <h1>📦 준호쌤 앱 모음 <small id="count"></small></h1>
-      <div class="search"><input id="q" type="search" placeholder="앱 이름, 설명, 교과로 찾기"></div>
-      <label class="admin-toggle"><input type="checkbox" id="admin"> 관리 모드</label>
+    <div class="board-top">
+      <p class="school">모덕초 준호쌤 앱 모음</p>
+      <button type="button" class="admin-btn" id="admin" aria-pressed="false">관리</button>
     </div>
-    <nav class="tabs" id="tabs"></nav>
+    <div class="greet">
+      <h1>오늘은 어떤 앱을 열까요?</h1>
+      <p>수업과 학교 생활에 쓰려고 만든 앱이에요. 이름이나 과목으로 찾아보세요.</p>
+      <form class="find" role="search" onsubmit="return false">
+        <label for="q">앱 찾기</label>
+        <input id="q" name="q" type="search" placeholder="예: 분수, 6학년, 독도…" autocomplete="off" spellcheck="false">
+      </form>
+    </div>
+    <div class="kids" aria-hidden="true">
+      <img src="assets/nari.webp" alt="" width="242" height="440" decoding="async">
+      <img src="assets/sani.webp" alt="" width="198" height="440" decoding="async">
+    </div>
   </div>
 </header>
+<nav class="tray" aria-label="분류">
+  <div class="wrap" id="tabs"></div>
+</nav>
 <main class="wrap">
   <div class="filters" id="filters"></div>
-  <div id="view"></div>
+  <p class="result-line" id="resultLine" aria-live="polite"></p>
+  <div id="view" tabindex="-1"><noscript><p>이 페이지는 자바스크립트를 켜야 앱 목록이 보여요.</p></noscript></div>
 </main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="modal" id="lock" hidden>
-  <form class="box" id="lockForm">
-    <h2>🔒 관리 모드</h2>
-    <p>관리자 비밀번호를 입력하세요.</p>
-    <input type="password" id="pw" autocomplete="current-password" required>
-    <div class="err" id="pwErr"></div>
-    <div class="btns"><button type="button" id="pwCancel">취소</button><button type="submit" class="primary" id="pwOk">열기</button></div>
+<dialog id="lock" aria-labelledby="lockTitle">
+  <form method="dialog" id="lockForm">
+    <h2 id="lockTitle">관리 모드 열기</h2>
+    <p>숨겨 둔 앱과 원본 폴더까지 보여요.</p>
+    <label for="pw">관리자 비밀번호</label>
+    <input type="password" id="pw" name="password" autocomplete="current-password" required>
+    <div class="err" id="pwErr" role="alert"></div>
+    <div class="btns"><button type="button" class="btn" id="pwCancel">취소</button><button type="submit" class="btn primary" id="pwOk">열기</button></div>
   </form>
-</div>
+</dialog>
 
 <!-- 내 컴퓨터에서는 apps.js(전체), 인터넷에서는 apps.public.js + apps.locked.js(암호화)를 읽는다 -->
 <script src="apps.js" onerror="this.remove()"></script>
@@ -124,6 +268,7 @@ const state = { tab: "all", grade: "all", q: "", admin: false, sort: "updated", 
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const $ = id => document.getElementById(id);
+const gradeLabel = g => isNaN(g) ? g : g + "학년";
 
 function visibleApps() {
   return D.apps.filter(a => state.admin || (a.visibility !== "나만" && !HIDDEN_STATUS.includes(a.status)));
@@ -132,7 +277,7 @@ function matches(a) {
   if (state.tab !== "all" && state.tab !== "video" && a.category !== state.tab) return false;
   if (state.grade !== "all" && a.grade !== state.grade) return false;
   if (state.q) {
-    const hay = [a.title, a.desc, a.subject, a.grade && a.grade + "학년", CAT[a.category]?.name, a.note].join(" ").toLowerCase();
+    const hay = [a.title, a.desc, a.subject, a.grade && gradeLabel(a.grade), CAT[a.category]?.name, a.note].join(" ").toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
   }
   return true;
@@ -141,48 +286,56 @@ function matches(a) {
 function renderTabs() {
   const apps = visibleApps();
   const cats = D.categories.filter(c => state.admin || c.id !== "personal");
-  const items = [{ id: "all", name: "전체", icon: "", n: apps.length },
+  const items = [{ id: "all", name: "전체", n: apps.length },
     ...cats.map(c => ({ ...c, n: apps.filter(a => a.category === c.id).length })).filter(c => c.n),
-    { id: "video", name: "영상", icon: "🎬", n: D.videos.length }];
-  $("tabs").innerHTML = items.map(t =>
-    `<button class="tab ${state.tab === t.id ? "on" : ""}" data-tab="${t.id}">${t.icon} ${esc(t.name)}<span class="n">${t.n}</span></button>`).join("");
-  $("count").textContent = `앱 ${apps.length}개 · 영상 ${D.videos.length}개`;
+    ...(D.videos.length ? [{ id: "video", name: "영상", n: D.videos.length }] : [])];
+  const box = $("tabs"), now = [...box.children];
+  if (now.length === items.length && now.every((b, i) => b.dataset.tab === items[i].id)) {
+    now.forEach((b, i) => { b.setAttribute("aria-pressed", state.tab === items[i].id); b.querySelector(".n").textContent = items[i].n; });
+    return;
+  }
+  box.innerHTML = items.map(t =>
+    `<button type="button" class="stick" style="--c: var(--${t.id})" data-tab="${t.id}" aria-pressed="${state.tab === t.id}">${esc(t.name)}<span class="n">${t.n}</span></button>`).join("");
 }
 
 function renderFilters() {
   if (state.tab === "video") { $("filters").innerHTML = ""; return; }
   const grades = [...new Set(visibleApps().map(a => a.grade).filter(Boolean))]
     .sort((x, y) => (isNaN(x) ? 99 : x) - (isNaN(y) ? 99 : y));
-  const label = g => g === "all" ? "모든 학년" : isNaN(g) ? g : g + "학년";
-  $("filters").innerHTML = "대상 " + ["all", ...grades].map(g =>
-    `<button class="chip ${state.grade === g ? "on" : ""}" data-grade="${g}">${label(g)}</button>`).join("");
+  if (!grades.length) { $("filters").innerHTML = ""; return; }
+  $("filters").innerHTML = `<span class="lbl" id="gradeLbl">학년</span>` + ["all", ...grades].map(g =>
+    `<button type="button" class="chip" data-grade="${esc(g)}" aria-pressed="${state.grade === g}" aria-describedby="gradeLbl">${g === "all" ? "모든 학년" : esc(gradeLabel(g))}</button>`).join("");
 }
 
 function card(a) {
-  const c = CAT[a.category];
   const tags = [
-    a.grade && `<span class="tag">${isNaN(a.grade) ? esc(a.grade) : a.grade + "학년"}</span>`,
+    a.grade && `<span class="tag">${esc(gradeLabel(a.grade))}</span>`,
     a.subject && `<span class="tag">${esc(a.subject)}</span>`,
     a.status !== "운영" && `<span class="tag st-${esc(a.status)}">${esc(a.status)}</span>`,
     state.admin && `<span class="tag vis">${esc(a.visibility)}</span>`,
   ].filter(Boolean).join("");
-  return `<article class="card" style="--c: var(--${a.category})">
-    <div class="meta">${tags}</div>
-    <h3>${esc(a.title)}</h3>
+  return `<a class="app" style="--c: var(--${a.category})" href="${esc(a.url)}" target="_blank" rel="noopener">
+    <h3>${esc(a.title)}<span class="sr"> (새 창에서 열림)</span></h3>
     <p>${esc(a.desc)}</p>
     ${state.admin && a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
-    <a class="open" href="${esc(a.url)}" target="_blank" rel="noopener">열기 ↗</a>
-  </article>`;
+    ${tags ? `<div class="meta">${tags}</div>` : ""}
+  </a>`;
+}
+
+function emptyMsg() {
+  return `<div class="empty">${state.q ? `‘${esc(state.q)}’에 맞는 앱이 없어요.` : "이 조건에 맞는 앱이 없어요."}<br>
+    <button type="button" class="btn" data-reset>조건 모두 지우기</button></div>`;
 }
 
 function renderGallery(list) {
-  if (!list.length) return `<div class="empty">조건에 맞는 앱이 없어요.</div>`;
-  if (state.tab !== "all") return `<div class="grid">${list.map(card).join("")}</div>`;
-  return D.categories.map(c => {
+  if (!list.length) return emptyMsg();
+  const cats = state.tab === "all" ? D.categories : [CAT[state.tab]];
+  return cats.map(c => {
     const items = list.filter(a => a.category === c.id);
     if (!items.length) return "";
-    return `<h2 class="section-title"><span class="bar" style="background: var(--${c.id})"></span>${c.icon} ${esc(c.name)} <span class="n" style="color:var(--sub);font-weight:500;font-size:14px">${items.length}</span></h2>
-      <div class="grid">${items.map(card).join("")}</div>`;
+    return `<section class="shelf" style="--c: var(--${c.id})" aria-labelledby="h-${c.id}">
+      <div class="shelf-head"><h2 id="h-${c.id}">${esc(c.name)}</h2><p class="n">${items.length}개</p></div>
+      <div class="grid">${items.map(card).join("")}</div></section>`;
   }).join("");
 }
 
@@ -199,16 +352,18 @@ function renderTable(list) {
     <div class="stat"><b>${D.apps.filter(a => !a.folder).length}</b>원본 폴더 모름</div>
   </div>`;
   const cleanup = D.cleanup?.length ? `<p class="note" style="margin:8px 0">정리할 것: ${D.cleanup.map(c => `${esc(c.where)} <b>${esc(c.site)}</b> (${esc(c.reason)})`).join(", ")}</p>` : "";
+  if (!list.length) return stats + cleanup + emptyMsg();
+  const aria = k => state.sort === k ? (state.dir > 0 ? "ascending" : "descending") : "none";
   return stats + cleanup + `<div class="table-wrap"><table>
-    <thead><tr>${cols.map(([k, n]) => `<th data-sort="${k}">${n}${state.sort === k ? (state.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
+    <thead><tr>${cols.map(([k, n]) => `<th aria-sort="${aria(k)}"><button type="button" data-sort="${k}">${n}${state.sort === k ? (state.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("")}</tr></thead>
     <tbody>${list.map(a => `<tr>
       <td><b>${esc(a.title)}</b><br><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url.replace(/^https:\/\//, ""))}</a>${a.note ? `<div class="note" style="margin-top:4px">${esc(a.note)}</div>` : ""}</td>
-      <td>${CAT[a.category].icon} ${esc(CAT[a.category].name)}</td>
+      <td>${esc(CAT[a.category].name)}</td>
       <td><span class="tag st-${esc(a.status)}">${esc(a.status)}</span></td>
       <td>${esc(a.visibility)}</td>
       <td>${esc(a.host)}${a.repo ? `<br><a href="https://github.com/junho1-commits/${esc(a.repo)}" target="_blank" rel="noopener">저장소</a>` : ""}</td>
-      <td>${esc(a.updated)}</td>
-      <td>${a.folder ? `<span class="folder" data-copy="${esc(D._info.folderBase + a.folder)}" title="눌러서 경로 복사">${esc(a.folder)}</span>` : "-"}</td>
+      <td style="white-space:nowrap">${esc(a.updated)}</td>
+      <td>${a.folder ? `<button type="button" class="folder" data-copy="${esc(D._info.folderBase + a.folder)}" title="눌러서 경로 복사">${esc(a.folder)}</button>` : "-"}</td>
     </tr>`).join("")}</tbody></table></div>`;
 }
 
@@ -218,49 +373,60 @@ function ytId(url) {
 }
 function renderVideos() {
   const list = D.videos.filter(v => !state.q || [v.title, v.desc].join(" ").toLowerCase().includes(state.q.toLowerCase()));
-  if (!D.videos.length) return `<div class="empty">아직 등록된 영상이 없어요.<br>유튜브에 '일부 공개'로 올린 뒤 링크를 apps.js의 videos에 넣으면 여기에 보여요.</div>`;
-  return `<div class="grid">${list.map(v => {
+  if (!list.length) return emptyMsg();
+  return `<div class="grid" style="margin-top:24px">${list.map(v => {
     const id = ytId(v.url);
     return `<article class="video-card">
       ${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" loading="lazy" allowfullscreen title="${esc(v.title)}"></iframe>` : ""}
       <div class="body"><h3>${esc(v.title)}</h3><p>${esc(v.desc || "")}</p>
-      <p style="margin-top:6px"><a href="${esc(v.url)}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></p></div>
+      <p style="margin-top:6px"><a href="${esc(v.url)}" target="_blank" rel="noopener">유튜브에서 보기</a></p></div>
     </article>`;
   }).join("")}</div>`;
 }
 
+function syncUrl() {
+  const u = new URLSearchParams();
+  if (state.tab !== "all") u.set("tab", state.tab);
+  if (state.grade !== "all") u.set("grade", state.grade);
+  if (state.q) u.set("q", state.q);
+  const s = u.toString();
+  history.replaceState(null, "", s ? "?" + s : location.pathname);
+}
 function render() {
-  renderTabs(); renderFilters();
-  if (state.tab === "video") { $("view").innerHTML = renderVideos(); return; }
+  syncUrl(); renderTabs(); renderFilters();
+  if (state.tab === "video") { $("resultLine").textContent = ""; $("view").innerHTML = renderVideos(); return; }
   const list = visibleApps().filter(matches).sort((x, y) => String(y.updated).localeCompare(String(x.updated)));
+  const filtered = state.q || state.grade !== "all" || state.tab !== "all";
+  $("resultLine").textContent = filtered ? `앱 ${list.length}개를 찾았어요.` : `앱 ${list.length}개가 있어요. 최근에 고친 앱이 앞에 와요.`;
   $("view").innerHTML = state.admin ? renderTable(list) : renderGallery(list);
 }
 
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+let toastTimer;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800); }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-grade],[data-sort],[data-copy]");
+  const t = e.target.closest("[data-tab],[data-grade],[data-sort],[data-copy],[data-reset]");
   if (!t) return;
   if (t.dataset.tab) { state.tab = t.dataset.tab; state.grade = "all"; }
   else if (t.dataset.grade) state.grade = t.dataset.grade;
   else if (t.dataset.sort) { state.dir = state.sort === t.dataset.sort ? -state.dir : 1; state.sort = t.dataset.sort; }
-  else if (t.dataset.copy) { navigator.clipboard.writeText(t.dataset.copy.replace(/\//g, "\\")); toast("폴더 경로를 복사했어요"); return; }
+  else if (t.dataset.copy) { navigator.clipboard.writeText(t.dataset.copy.replace(/\//g, "\\")).then(() => toast("폴더 경로를 복사했어요"), () => toast("복사하지 못했어요. 다시 눌러 보세요")); return; }
+  else if ("reset" in t.dataset) { state.tab = "all"; state.grade = "all"; state.q = ""; $("q").value = ""; }
   render();
 });
-$("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+let qTimer;
+$("q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 120); });
+
 function setAdmin(on) {
-  state.admin = on; $("admin").checked = on;
+  state.admin = on; $("admin").setAttribute("aria-pressed", on);
   if (!on && state.tab === "personal") state.tab = "all";
   render();
 }
-$("admin").addEventListener("change", e => {
-  if (e.target.checked && !unlocked) {
-    e.target.checked = false;
-    if (!window.APP_LOCKED) { toast("관리 데이터가 없어요"); return; }
-    $("pwErr").textContent = ""; $("pw").value = ""; $("lock").hidden = false; $("pw").focus();
-    return;
-  }
-  setAdmin(e.target.checked);
+$("admin").addEventListener("click", () => {
+  if (state.admin) { setAdmin(false); return; }
+  if (unlocked) { setAdmin(true); return; }
+  if (!window.APP_LOCKED) { toast("관리 데이터가 없어요"); return; }
+  $("pwErr").textContent = ""; $("pw").value = ""; $("lock").showModal();
 });
 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -274,17 +440,22 @@ async function unlock(password) {
 }
 $("lockForm").addEventListener("submit", async e => {
   e.preventDefault();
-  $("pwOk").disabled = true; $("pwErr").textContent = "확인하는 중…";
+  $("pwOk").disabled = true; $("pwErr").dataset.busy = ""; $("pwErr").textContent = "확인하는 중…";
   try {
     D = await unlock($("pw").value);
     CAT = Object.fromEntries(D.categories.map(c => [c.id, c]));
-    unlocked = true; $("lock").hidden = true; setAdmin(true);
+    unlocked = true; $("lock").close(); setAdmin(true); toast("관리 모드를 열었어요");
   } catch {
-    $("pwErr").textContent = "비밀번호가 맞지 않아요.";
-  } finally { $("pwOk").disabled = false; $("pw").value = ""; }
+    $("pwErr").textContent = "비밀번호가 맞지 않아요. 다시 입력해 주세요."; $("pw").select();
+  } finally { $("pwOk").disabled = false; delete $("pwErr").dataset.busy; }
 });
-$("pwCancel").addEventListener("click", () => { $("lock").hidden = true; });
-$("lock").addEventListener("keydown", e => { if (e.key === "Escape") $("lock").hidden = true; });
+$("pwCancel").addEventListener("click", () => $("lock").close());
+{ // 주소에 담긴 분류·학년·검색어로 시작 (예: ?tab=lesson&grade=6)
+  const u = new URLSearchParams(location.search);
+  if (u.get("tab") && (CAT[u.get("tab")] || u.get("tab") === "video") && u.get("tab") !== "personal") state.tab = u.get("tab");
+  if (u.get("grade")) state.grade = u.get("grade");
+  if (u.get("q")) { state.q = u.get("q"); $("q").value = state.q; }
+}
 render();
 </script>
 </body>
